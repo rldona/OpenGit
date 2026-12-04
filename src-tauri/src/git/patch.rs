@@ -86,8 +86,8 @@ impl ParsedPatch {
                     let mut has_change = false;
                     let mut previous_kept = true;
 
-                    for line_index in hunk.start..hunk.end {
-                        let line = &self.lines[line_index];
+                    for (line_index, line) in (hunk.start..).zip(&self.lines[hunk.start..hunk.end])
+                    {
                         match kind_of(line) {
                             LineKind::Context => {
                                 hunk_lines.push(line.clone());
